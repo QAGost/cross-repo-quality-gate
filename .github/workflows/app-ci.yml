@@ -1,0 +1,30 @@
+name: App CI
+
+# Stand-in for an application team's pipeline. The real app's build and unit
+# tests would sit here; this repository only shows the cross-repo part: the
+# QA team's Playwright API suite, owned in another repository, runs on every
+# pull request and is a required check before merge.
+#
+# The suite lives in QAGost/playwright-qa-portfolio and is called as a
+# reusable workflow. Its job appears here as "qa-api-suite / api-tests",
+# the check name the main-branch ruleset requires.
+#
+# Versioning: @main and tests-ref: main always run the newest suite. A real
+# team pins both to the same tag or SHA, so a test change cannot break an
+# older release branch, and bumps the pin on purpose.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Read-only token; the called workflow can only narrow this, never widen it.
+permissions:
+  contents: read
+
+jobs:
+  qa-api-suite:
+    uses: QAGost/playwright-qa-portfolio/.github/workflows/reusable-api-tests.yml@main
+    with:
+      tests-ref: main
