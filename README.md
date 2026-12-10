@@ -28,6 +28,13 @@ merge button blocked until the check is green (ruleset on main)
   every app repo that calls it gets changes without editing its own pipeline.
 - **The gate**: a ruleset on `main` requires the status check `qa-api-suite / api-tests`.
 
+## The gate in practice
+
+The `protect main` ruleset blocks direct pushes, force pushes and deletion of `main`, and has no
+bypass list, so the owner goes through it too. Every change arrives as a pull request, and the
+merge button stays disabled until `qa-api-suite / api-tests` is green. Open any merged pull request
+in this repository to see the check that cleared it.
+
 ## Design notes
 
 - **Versioning.** This demo calls `@main`. A real team pins the workflow and `tests-ref` to the same
